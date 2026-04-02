@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4">Добро пожаловать в сервис управления рассылками</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Всего рассылок</h5>
+                <p class="card-text display-4">{{ stats.total_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Активных рассылок</h5>
+                <p class="card-text display-4">{{ stats.active_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Всего получателей</h5>
+                <p class="card-text display-4">{{ stats.total_recipients }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not user.is_authenticated %}
+<div class="row mt-5">
+    <div class="col-md-12 text-center">
+        <div class="alert alert-info">
+            <h4>Начните работу с сервисом</h4>
+            <p>Зарегистрируйтесь или войдите в систему, чтобы создавать рассылки</p>
+            <a href="{% url 'users:register' %}" class="btn btn-primary">Регистрация</a>
+            <a href="{% url 'users:login' %}" class="btn btn-secondary">Вход</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

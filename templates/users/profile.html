@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль пользователя{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h3>Профиль пользователя</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="id_email" class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" id="id_email" value="{{ form.email.value }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Имя пользователя</label>
+                        <input type="text" name="username" class="form-control" id="id_username" value="{{ form.username.value }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_first_name" class="form-label">Имя</label>
+                        <input type="text" name="first_name" class="form-control" id="id_first_name" value="{{ form.first_name.value }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_last_name" class="form-label">Фамилия</label>
+                        <input type="text" name="last_name" class="form-control" id="id_last_name" value="{{ form.last_name.value }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_phone" class="form-label">Телефон</label>
+                        <input type="text" name="phone" class="form-control" id="id_phone" value="{{ form.phone.value }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_country" class="form-label">Страна</label>
+                        <input type="text" name="country" class="form-control" id="id_country" value="{{ form.country.value }}">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                    <a href="{% url 'mailings:home' %}" class="btn btn-secondary">На главную</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
