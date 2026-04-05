@@ -42,9 +42,19 @@
                         {% endif %}
                     </td>
                     <td>
-                        <a href="{% url 'mailings:mailing_update' mailing.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
-                        <a href="{% url 'mailings:mailing_delete' mailing.pk %}" class="btn btn-sm btn-danger">Удалить</a>
-                        <a href="{% url 'mailings:mailing_send' mailing.pk %}" class="btn btn-sm btn-success">Отправить</a>
+                        {% if mailing.owner == user %}
+                            <a href="{% url 'mailings:mailing_update' mailing.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+                            <a href="{% url 'mailings:mailing_delete' mailing.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                            <a href="{% url 'mailings:mailing_send' mailing.pk %}" class="btn btn-sm btn-success">Отправить</a>
+                        {% else %}
+                            <span class="text-muted">Только просмотр</span>
+                        {% endif %}
+
+                        {% if perms.mailings.can_disable_mailings %}
+                            <a href="{% url 'mailings:mailing_toggle' mailing.pk %}" class="btn btn-sm btn-info">
+                                {% if mailing.is_active %}Отключить{% else %}Включить{% endif %}
+                            </a>
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}

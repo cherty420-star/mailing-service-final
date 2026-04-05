@@ -5,7 +5,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('apps.mailings.urls')),
+    path('', include('apps.mailings.urls')),  # Это правильно
     path('users/', include('apps.users.urls')),
 ]
 
